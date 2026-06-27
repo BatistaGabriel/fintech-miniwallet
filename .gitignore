@@ -483,7 +483,9 @@ $RECYCLE.BIN/
 
 misc/
 
+# Claude Code configs
 .claude/
 .planning/
+CLAUDE.md
 
 appsettings.*.json
