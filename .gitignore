@@ -484,5 +484,6 @@ $RECYCLE.BIN/
 misc/
 
 .claude/
+.planning/
 
 appsettings.*.json
