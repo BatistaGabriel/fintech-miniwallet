@@ -486,6 +486,8 @@ misc/
 # Claude Code configs
 .claude/
 .planning/
+.agents/
 CLAUDE.md
+skills-lock.json
 
 appsettings.*.json
