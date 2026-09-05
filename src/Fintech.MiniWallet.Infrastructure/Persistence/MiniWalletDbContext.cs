@@ -19,7 +19,8 @@ public class MiniWalletDbContext : DbContext
 
             builder.HasOne(a => a.Holder)
                     .WithMany()
-                    .HasForeignKey("HolderId");
+                    .HasForeignKey("HolderId")
+                    .OnDelete(DeleteBehavior.Restrict);
 
             builder.OwnsOne(a => a.Balance, b =>
             {
@@ -30,7 +31,8 @@ public class MiniWalletDbContext : DbContext
 
             builder.HasMany(a => a.Transactions)
                 .WithOne(t => t.OriginAccount)
-                .HasForeignKey("OriginAccountId");
+                .HasForeignKey("OriginAccountId")
+                .OnDelete(DeleteBehavior.Restrict);
         });
 
         modelBuilder.Entity<Transaction>(builder =>
@@ -42,6 +44,10 @@ public class MiniWalletDbContext : DbContext
                     .HasColumnName("Amount")
                     .HasPrecision(18, 2);
             });
+            builder.HasOne(t => t.DestinationAccount)
+                .WithMany()
+                .HasForeignKey("DestinationAccountId")
+                .OnDelete(DeleteBehavior.Restrict);
         });
 
         base.OnModelCreating(modelBuilder);
