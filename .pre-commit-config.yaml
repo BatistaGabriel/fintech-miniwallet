@@ -5,8 +5,14 @@ repos:
       - id: gitleaks
   - repo: local
     hooks:
+      - id: dotnet-format-remove-unused
+        name: dotnet format (remove unused usings)
+        entry: dotnet format Fintech.MiniWallet.slnx analyzers --diagnostics IDE0005 --verify-no-changes --verbosity minimal
+        language: system
+        pass_filenames: false
+        stages: [pre-commit]
       - id: dotnet-format
-        name: dotnet format
+        name: dotnet format (whitespace/sort)
         entry: dotnet format Fintech.MiniWallet.slnx --verify-no-changes --verbosity minimal
         language: system
         pass_filenames: false

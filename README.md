@@ -84,6 +84,7 @@ dotnet test
 dotnet format --verify-no-changes --verbosity minimal
 
 # Apply formatting
+dotnet format analyzers --diagnostics IDE0005
 dotnet format
 ```
 

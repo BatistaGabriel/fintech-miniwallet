@@ -1,4 +1,3 @@
-using Fintech.MiniWallet.Application;
 using Fintech.MiniWallet.Application.Accounts.Commands.Deposit;
 using Fintech.MiniWallet.Domain.Entities;
 using Fintech.MiniWallet.Domain.Interfaces;

@@ -1,5 +1,3 @@
-using Fintech.MiniWallet.Application.Accounts.Commands.Deposit;
-using Fintech.MiniWallet.Domain.Entities;
 using Fintech.MiniWallet.Domain.Interfaces;
 using Fintech.MiniWallet.Domain.ValueObjects;
 using MediatR;
