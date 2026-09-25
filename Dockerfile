@@ -1,6 +1,7 @@
 FROM mcr.microsoft.com/dotnet/sdk:10.0 AS build
 WORKDIR /app
 
+COPY Directory.Build.props ./
 COPY Fintech.MiniWallet.slnx ./
 COPY src/Fintech.MiniWallet.Domain/Fintech.MiniWallet.Domain.csproj src/Fintech.MiniWallet.Domain/
 COPY src/Fintech.MiniWallet.Application/Fintech.MiniWallet.Application.csproj src/Fintech.MiniWallet.Application/
