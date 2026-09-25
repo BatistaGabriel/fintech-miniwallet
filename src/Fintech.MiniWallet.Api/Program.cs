@@ -29,6 +29,13 @@ if (app.Environment.IsDevelopment())
       options.SwaggerEndpoint("/openapi/v1.json", "MiniWallet API v1"));
 }
 
+if (app.Environment.IsDevelopment())
+{
+    using var scope = app.Services.CreateScope();
+    var db = scope.ServiceProvider.GetRequiredService<MiniWalletDbContext>();
+    db.Database.Migrate();
+}
+
 app.UseHttpsRedirection();
 app.UseExceptionHandler();
 app.MapControllers();
