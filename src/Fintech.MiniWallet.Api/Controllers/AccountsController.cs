@@ -2,6 +2,7 @@ using Fintech.MiniWallet.Api.Requests;
 using Fintech.MiniWallet.Application.Accounts.Commands.Deposit;
 using Fintech.MiniWallet.Application.Accounts.Commands.Transfer;
 using Fintech.MiniWallet.Application.Accounts.Commands.Withdraw;
+using Fintech.MiniWallet.Application.Accounts.Queries.GetBalance;
 using MediatR;
 using Microsoft.AspNetCore.Mvc;
 
@@ -45,5 +46,14 @@ public class AccountsController : ControllerBase
         await _mediator.Send(transfer);
 
         return NoContent();
+    }
+
+    [HttpGet("{accountId:guid}/balance")]
+    public async Task<IActionResult> GetBalance([FromRoute] Guid accountId)
+    {
+        GetBalanceQuery query = new GetBalanceQuery(accountId);
+        var response = await _mediator.Send(query);
+
+        return Ok(response);
     }
 }
